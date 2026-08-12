@@ -33,6 +33,29 @@
 
     {% render 'meta-tags', page_description: page_description %}
 
+    {%- capture business_street_address -%}
+      {{- shop.address.address1 -}}
+      {%- if shop.address.address2 != blank -%}, {{ shop.address.address2 }}{%- endif -%}
+    {%- endcapture -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": {{ shop.url | append: '#local-business' | json }},
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "telephone": {{ shop.address.phone | json }},
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": {{ business_street_address | json }},
+          "addressLocality": {{ shop.address.city | json }},
+          "addressRegion": {{ shop.address.province | json }},
+          "postalCode": {{ shop.address.zip | json }},
+          "addressCountry": {{ shop.address.country_code | json }}
+        }
+      }
+    </script>
+
     <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
     {{ content_for_header }}
 
