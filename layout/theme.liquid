@@ -8,6 +8,10 @@
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
+    {%- if request.page_type == 'cart' and cart.items.first.image -%}
+      <link rel="preload" as="image" href="{{ cart.items.first.image | image_url: width: 150 }}">
+    {%- endif -%}
+
     {%- unless settings.type_header_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
