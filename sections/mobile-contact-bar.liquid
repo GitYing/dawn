@@ -1,0 +1,55 @@
+{{ 'section-mobile-contact-bar.css' | asset_url | stylesheet_tag }}
+
+<nav class="mobile-contact-bar" aria-label="Contact options">
+  <a class="mobile-contact-bar__link mobile-contact-bar__link--call" href="tel:{{ section.settings.phone_number | remove: ' ' }}">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+      <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.54 3.6.54a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.18 2.45.54 3.57a1 1 0 0 1-.25 1.02L6.6 10.8Z"/>
+    </svg>
+    {{ section.settings.phone_label | escape }}
+  </a>
+  <a class="mobile-contact-bar__link mobile-contact-bar__link--booking" href="{{ section.settings.booking_link }}">
+    {{ section.settings.booking_label | escape }}
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </svg>
+  </a>
+</nav>
+
+{% schema %}
+{
+  "name": "Mobile contact bar",
+  "tag": "section",
+  "class": "mobile-contact-bar-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number",
+      "default": "+61402232029"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone button label",
+      "default": "Call us"
+    },
+    {
+      "type": "url",
+      "id": "booking_link",
+      "label": "Booking link",
+      "default": "/contact"
+    },
+    {
+      "type": "text",
+      "id": "booking_label",
+      "label": "Booking button label",
+      "default": "Book a call"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile contact bar"
+    }
+  ]
+}
+{% endschema %}
