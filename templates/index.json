@@ -47,11 +47,21 @@
         "text",
         "button"
       ]
+    },
+    "mobile_contact_bar": {
+      "type": "mobile-contact-bar",
+      "settings": {
+        "phone_number": "+61402232029",
+        "phone_label": "Call us",
+        "booking_link": "/contact",
+        "booking_label": "Book a call"
+      }
     }
   },
   "order": [
     "image_banner",
     "featured_products",
-    "image_text"
+    "image_text",
+    "mobile_contact_bar"
   ]
 }
